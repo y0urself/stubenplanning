@@ -1,0 +1,73 @@
+:root {
+  font: 16px/1.45 system-ui, sans-serif;
+  color: #17283d;
+  background: #f7f8fa;
+  --line: #d7dfe7;
+}
+
+body { max-width: 1080px; margin: auto; padding: 0 5vw 3rem; }
+header, strong, .progress, .toolbar, .caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .6rem;
+}
+header { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+strong { font-size: 1.17rem; letter-spacing: -.04em; }
+header span, .progress, .caption span { font-size: .875rem; color: #526379; }
+h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.035em; }
+h1 { margin: 2rem 0 .75rem; font-size: clamp(2.2rem, 5vw, 3.25rem); }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.06rem; }
+.progress { justify-content: start; }
+progress { width: 7rem; height: .85rem; accent-color: #147361; }
+.toolbar { margin: 2rem 0 1rem; }
+button {
+  background: transparent;
+  border: none;
+  border-radius: .4rem;
+  padding: .6rem .9rem;
+  font: 600 .9rem system-ui, sans-serif;
+  text-transform: capitalize;
+  color: #526379;
+  cursor: pointer;
+}
+button:hover { background: #e6ecf4; }
+button[aria-pressed="true"], [role="alert"] button { background: #213758; color: white; }
+ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  padding: 0;
+  gap: 1.1rem;
+  list-style: none;
+}
+li {
+  --ink: #315eb7;
+  --plate: #b6d2fb;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  overflow: hidden;
+}
+.built { --ink: #126858; --plate: #a4dfcd; }
+.drawing {
+  position: relative;
+  padding: 1.8rem .75rem .75rem;
+  background: radial-gradient(#dce3ed .8px, transparent 1px) center / 12px 12px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+.drawing svg { display: block; width: 100%; height: 8.5rem; }
+.status {
+  position: absolute;
+  top: .8rem;
+  left: 1rem;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.status::before { content: "●"; margin-right: .4rem; }
+.caption { padding: 1rem; }
+.caption span { font-variant-numeric: tabular-nums; }
